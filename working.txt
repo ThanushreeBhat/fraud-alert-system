@@ -1,0 +1,51 @@
+API Endpoints
+-Create User
+POST /users
+
+Request Body:
+
+{
+  "user_id": "u1",
+  "name": "Aman"
+}
+
+-Create Transaction
+POST /transactions
+
+Request Body:
+
+{
+  "txn_id": "t1",
+  "user_id": "u1",
+  "amount": 70000,
+  "location": "Delhi",
+  "timestamp": "2026-05-14"
+}
+Socket.IO Events
+Join User Room
+
+Event:
+
+join_user_room
+
+Example:
+
+socket.emit("join_user_room", "u1");
+Fraud Alert Event
+
+Event:
+
+fraud_alert
+
+Payload:
+
+{
+  "txn_id": "t1",
+  "message": "High amount transaction detected",
+  "amount": 70000,
+  "location": "Delhi"
+}
+
+Testing
+Use Postman for REST APIs
+Use browser/client for Socket.IO testing

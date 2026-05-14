@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket Client</title>
+</head>
+<body>
+
+<h1>Fraud Alert Client</h1>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+<script>
+
+const socket = io("http://localhost:3000");
+
+socket.on("connect", () => {
+  console.log("Connected");
+
+  // Join room
+  socket.emit("join_user_room", "u1");
+});
+
+socket.on("fraud_alert", (data) => {
+  console.log("Fraud Alert Received");
+
+  alert(`
+Transaction ID: ${data.txn_id}
+Message: ${data.message}
+Amount: ${data.amount}
+Location: ${data.location}
+  `);
+});
+
+</script>
+
+</body>
+</html>
